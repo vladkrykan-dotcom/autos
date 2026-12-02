@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АвтоГид — мир машин просто и понятно</title>
+<meta name="description" content="Рассказываем об автомобилях: типы кузовов, классы машин, выбор авто, забота об автомобиле.">
+<style>
+  :root{
+    --bg:#0e0f12;
+    --panel:#171a20;
+    --panel2:#1e222b;
+    --ink:#eef1f6;
+    --muted:#9aa3b2;
+    --accent:#e0b64a;
+    --accent2:#42a5f5;
+    --line:#2a2f3a;
+    --ok:#58c47b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:24px;height:64px}
+  .brand{font-weight:800;font-size:20px;letter-spacing:.3px;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  nav{display:flex;gap:18px;margin-left:auto}
+  nav a{color:var(--muted);font-size:15px;transition:color .15s}
+  nav a:hover{color:var(--ink);text-decoration:none}
+
+  /* hero */
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;right:-140px;top:-60px;width:460px;height:460px;
+    background:radial-gradient(circle,rgba(66,165,245,.22),transparent 65%);pointer-events:none;
+  }
+  .hero h1{font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-.5px}
+  .hero h1 span{color:var(--accent)}
+  .hero p{max-width:620px;color:var(--muted);font-size:18px;margin:0 0 26px}
+  .cta{display:inline-block;background:var(--accent);color:#12141a;font-weight:700;padding:12px 22px;border-radius:10px;transition:transform .15s,filter .15s}
+  .cta:hover{filter:brightness(1.08);transform:translateY(-1px);text-decoration:none}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:30px;letter-spacing:-.3px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 30px;max-width:640px}
+
+  /* body types */
+  .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .type{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .type h3{margin:0 0 8px;font-size:18px}
+  .type h3 span{color:var(--accent)}
+  .type p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* classes */
+  .cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cell h3{margin:0 0 10px;font-size:18px}
+  .cell ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+
+  /* checklist */
+  .check{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+  .item .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent2);color:#0d0f13;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .item div{font-size:14.5px;color:var(--muted)}
+  .item b{display:block;color:var(--ink);margin-bottom:2px}
+
+  /* comparison table */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:600px;background:var(--panel)}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+  th{background:var(--panel2);color:var(--ink);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td.yes{color:var(--ok);font-weight:600}
+  td.no{color:#e06c6c}
+
+  /* care */
+  .care{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .care .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .care .card h3{margin:0 0 8px;font-size:17px}
+  .care .card p{margin:0;color:var(--muted);font-size:14.5px}
+
+  footer{padding:36px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:640px){
+    .hero h1{font-size:32px}
+    nav{gap:10px}
+    nav a{font-size:13px}
+    .nav{gap:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Авто<span>Гид</span></div>
+    <nav>
+      <a href="#types">Типы</a>
+      <a href="#classes">Классы</a>
+      <a href="#purchase">Покупка</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#care">Уход</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Мир машин — <span>просто и понятно</span></h1>
+    <p>Разбираемся в типах кузовов, классах автомобилей и том, как выбрать машину под свой образ жизни. Без сложных терминов — только то, что действительно нужно знать.</p>
+    <a class="cta" href="#types">Начать знакомство</a>
+  </div>
+</section>
+
+<section id="types">
+  <div class="wrap">
+    <h2>Типы кузовов</h2>
+    <p class="sub">Кузов определяет и внешность, и практичность. Выбор сводится к тому, что вам важнее: город, багажник или дорога.</p>
+    <div class="types">
+      <div class="type"><h3><span>Седан</span></h3><p>Три отдельные секции: капот, салон, багажник. Комфортный и самый распространённый вариант для города и трассы.</p></div>
+      <div class="type"><h3><span>Хэтчбек</span></h3><p>Задняя дверь открывается вместе со стеклом и багажником. Компактнее седана, удобнее для города и парковки впритык.</p></div>
+      <div class="type"><h3><span>Кроссовер</span></h3><p>Высокий дорожный просвет и вместительный салон. Универсален: город, пригород и лёгкое бездорожье.</p></div>
+      <div class="type"><h3><span>Внедорожник</span></h3><p>Рамная конструкция и полный привод, рассчитанные на тяжёлые условия. Максимальная проходимость в ущерб расходу топлива.</p></div>
+      <div class="type"><h3><span>Универсал</span></h3><p>Вместительный багажник при низкой посадке седана. Выбор семейных водителей и перевозчиков грузов.</p></div>
+      <div class="type"><h3><span>Минivan</span></h3><p>Однообъёмный кузов с большим салоном и множеством сидений. Предназначен для большой семьи.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <h2>Классы автомобилей</h2>
+    <p class="sub">Класс задаёт размер, цену и уровень оснащения. Это удобная рамка при сравнении моделей.</p>
+    <div class="cells">
+      <div class="cell"><h3>Класс A — городские</h3><ul><li>Самые компактные и лёгкие</li><li>Экономичные и манёвренные</li><li>Идеальны для узких улиц</li></ul></div>
+      <div class="cell"><h3>Класс C — гольф-класс</h3><ul><li>Баланс размера и цены</li><li>Типичный городской «рабочий» автомобиль</li><li>Максимальный выбор моделей</li></ul></div>
+      <div class="cell"><h3>Класс D — средний</h3><ul><li>Больше места и престижа</li><li>Комфорт для дальних поездок</li><li>Частый выбор для бизнеса</li></ul></div>
+      <div class="cell"><h3>Класс E — представительский</h3><ul><li>Максимальный комфорт и оснащение</li><li>Высокая цена и расход</li><li>Транспорт для первых лиц</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="purchase">
+  <div class="wrap">
+    <h2>Что учесть при покупке</h2>
+    <p class="sub">Порядок шагов, чтобы не пожалеть о выборе и бюджете.</p>
+    <div class="check">
+      <div class="item"><span class="n">1</span><div><b>Определите бюджет</b>Включая страховку, налог и возможный ремонт — не только цену авто.</div></div>
+      <div class="item"><span class="n">2</span><div><b>Выберите тип и класс</b>Разложите, как именно вы будете ездить: городская квартира — это не семья с большим багажником.</div></div>
+      <div class="item"><span class="n">3</span><div><b>Проверьте историю</b>Для б/у — база ГИБДД, ДТП, залоги и пробег. Это спасает от лишних затрат.</div></div>
+      <div class="item"><span class="n">4</span><div><b>Сделайте тест-драйв</b>Комфорт посадки и управляемость ощущаются так, как не описать в обзоре.</div></div>
+      <div class="item"><span class="n">5</span><div><b>Проверьте сервис</b>Чем проще найти запчасти и мастера — тем дешевле владение в будущем.</div></div>
+      <div class="item"><span class="n">6</span><div><b>Считайте владение, а не покупку</b>Топливо, страховка и обслуживание могут стоить больше самого авто за пару лет.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>Тип двигателя: что выбрать</h2>
+    <p class="sub">Главная развилка сегодня — бензин, дизель, гибрид или электро. Сравним главные стороны.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th></th><th>Бензин</th><th>Дизель</th><th>Гибрид</th><th>Электро</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Экономичность в городе</td><td class="no">Пониже</td><td class="yes">Высокая</td><td class="yes">Высокая</td><td class="yes">Высокая</td></tr>
+          <tr><td>Дальние поездки</td><td class="yes">Отлично</td><td class="yes">Отлично</td><td class="yes">Хорошо</td><td class="no">Зависит от зарядки</td></tr>
+          <tr><td>Стоимость обслуживания</td><td class="yes">Низкая</td><td class="no">Выше</td><td class="no">Выше</td><td class="yes">Низкая</td></tr>
+          <tr><td>Экологичность</td><td class="no">Средне</td><td class="no">Средне</td><td class="yes">Выше</td><td class="yes">Максимум (при зелёной энергии)</td></tr>
+          <tr><td>Цена покупки</td><td class="yes">Доступно</td><td class="no">Дороже</td><td class="no">Дороже</td><td class="no">Дороже</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="care">
+  <div class="wrap">
+    <h2>Забота об автомобиле</h2>
+    <p class="sub">Несколько простых привычек продлевают жизнь машине и сохраняют её ценность.</p>
+    <div class="care">
+      <div class="card"><h3>Масло и фильтры</h3><p>Меняйте моторное масло по регламенту производителя. Регулярная замена — дешёвая страховка от дорогого ремонта двигателя.</p></div>
+      <div class="card"><h3>Шины и давление</h3><p>Давление проверяйте раз в месяц: оно влияет на расход топлива и управляемость. Сезонная резина — вопрос безопасности, а не только закона.</p></div>
+      <div class="card"><h3>Тормоза</h3><p>Скрип и вибрация педали — сигнал проверить колодки и диски. Тормоза не должны ждать планового ТО.</p></div>
+      <div class="card"><h3>Чистота и защита</h3><p>Мойка кузова, защита от реагентов и обработка салона сохраняют внешний вид и остаточную ценность при продаже.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>АвтоГид — справочник для тех, кто выбирает машину.</span>
+    <span><a href="#top">Наверх</a></span>
+  </div>
+</footer>
+</body>
+</html>
